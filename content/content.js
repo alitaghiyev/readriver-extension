@@ -106,7 +106,7 @@
     const style = document.createElement("style");
     style.textContent = `
       .rc-btn { position:absolute; width:28px; height:28px; border-radius:50%; border:0; cursor:pointer;
-        background:var(--rc-accent); color:#fff; font:600 14px system-ui; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+        background:var(--rc-accent); color:var(--rc-on-accent); font:600 14px system-ui; box-shadow:0 2px 8px rgba(0,0,0,.3); }
       .rc-card { position:absolute; max-width:calc(100vw - 16px); max-height:60vh; overflow:auto;
         background:var(--rc-bg); border:1px solid var(--rc-border); border-radius:10px; padding:12px 14px;
         box-shadow:0 8px 28px rgba(0,0,0,.28); }

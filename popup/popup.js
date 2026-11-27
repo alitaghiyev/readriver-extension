@@ -17,7 +17,10 @@ const DAY = 24 * 60 * 60 * 1000;
 const INTERVALS = [0, 0, 1, 3, 7, 14, 30]; // days; index = Leitner box
 const MAX_BOX = INTERVALS.length - 1;
 
+let searchSeq = 0; // a newer search or a tab switch drops the result of a translation still on its way
+
 function setTab(name) {
+  searchSeq++;
   tabs.forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
   if (name === "history") renderHistory();
   else if (name === "saved") renderSaved();
@@ -30,9 +33,11 @@ async function search(query, llm = false) {
   query = query.trim();
   if (!query) return;
   setTab("search");
+  const mine = searchSeq;
   input.value = query;
   RC.loading(out, query);
   const resp = await RC.translate(query, { llm });
+  if (mine !== searchSeq) return;
   if (!resp.ok) return RC.error(out, resp.error);
   RC.result(out, resp.result, {
     onSave: (entry) => chrome.runtime.sendMessage({ type: "save", entry }),
@@ -145,7 +150,7 @@ async function renderHistory() {
     const r = e.result;
     const row = RC.el("div", "fav");
     const main = RC.el("div", "fav-main");
-    const when = new Date(e.ts).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    const when = new Date(e.ts).toLocaleString(RC_I18N.lang === "tr" ? "tr-TR" : "en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     main.append(
       RC.el("div", "fav-q", r.query),
       RC.el("div", "fav-t", (r.translations || []).slice(0, 3).map((t) => t.text).join(", ")),

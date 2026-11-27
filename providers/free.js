@@ -230,6 +230,20 @@ export async function free(query, langA, langB, cfg = {}) {
       }
     }
   }
+  // A single word detected as a third language ("farmer" taken for Norwegian): detection is unreliable on short input.
+  // Ask again with the other configured language as the source; if that translates the word, trust the settings.
+  // A real third-language word comes back unchanged and keeps the detected language.
+  if (!sentence && !/\s/.test(query.trim()) && r.detected && ![langA, langB].some((l) => L.same(l, r.detected))) {
+    try {
+      const r2 = await engine(query, tl, other(tl), src, other(tl));
+      if (!same(r2)) {
+        r = r2;
+        from = other(tl);
+      }
+    } catch {
+      /* continue with the detected language */
+    }
+  }
   from = from && !L.same(from, tl) ? from : other(tl);
   const to = tl;
 

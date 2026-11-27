@@ -172,8 +172,25 @@ var RC = (() => {
     if (!target || !p) return;
     if (p.theme === "light" || p.theme === "dark") target.setAttribute("data-theme", p.theme);
     else target.removeAttribute("data-theme");
-    if (p.accent && String(p.accent).toLowerCase() !== "#1a73e8") target.style.setProperty("--rc-accent", p.accent);
-    else target.style.removeProperty("--rc-accent");
+    if (p.accent && String(p.accent).toLowerCase() !== "#1a73e8") {
+      target.style.setProperty("--rc-accent", p.accent);
+      target.style.setProperty("--rc-on-accent", onAccent(p.accent));
+    } else {
+      target.style.removeProperty("--rc-accent");
+      target.style.removeProperty("--rc-on-accent");
+    }
+  }
+
+  // Text color drawn on a custom accent: white or dark, whichever has the higher WCAG contrast.
+  function onAccent(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
+    if (!m) return "#ffffff";
+    const [r, g, b] = [0, 2, 4].map((i) => {
+      const c = parseInt(m[1].slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return 1.05 / (lum + 0.05) >= (lum + 0.05) / 0.0189 ? "#ffffff" : "#0b1f3a";
   }
 
   return { el, loading, error, result, speak, translate, applyAppearance };

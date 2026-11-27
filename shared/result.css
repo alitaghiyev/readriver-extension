@@ -1,5 +1,5 @@
 /* Theme: system (auto), fixed light or dark. The data-theme attribute is set on the host element (the shadow root host or <html>).
-   If the user customizes the accent color, --rc-accent is set inline and overrides the one here. */
+   If the user customizes the accent color, --rc-accent and --rc-on-accent (the text drawn on it) are set inline and override the ones here. */
 :host, :root {
   --rc-bg: #ffffff;
   --rc-fg: #1c2733;
@@ -8,6 +8,11 @@
   --rc-chip: #eef3fb;
   --rc-border: #dfe5ec;
   --rc-mark: #fff2a8;
+  --rc-on-accent: #ffffff;
+  --rc-ok: #188038;
+  --rc-warn: #b06000;
+  --rc-err: #d93025;
+  --rc-info: #1a73e8;
 }
 @media (prefers-color-scheme: dark) {
   :host, :root {
@@ -18,6 +23,11 @@
     --rc-chip: #2a323b;
     --rc-border: #38414b;
     --rc-mark: #5c5320;
+    --rc-on-accent: #0b1f3a;
+    --rc-ok: #6fcf8e;
+    --rc-warn: #f0b35a;
+    --rc-err: #ff8a80;
+    --rc-info: #8ab4f8;
   }
   :host([data-theme="light"]), :root[data-theme="light"] {
     --rc-bg: #ffffff;
@@ -27,6 +37,11 @@
     --rc-chip: #eef3fb;
     --rc-border: #dfe5ec;
     --rc-mark: #fff2a8;
+    --rc-on-accent: #ffffff;
+    --rc-ok: #188038;
+    --rc-warn: #b06000;
+    --rc-err: #d93025;
+    --rc-info: #1a73e8;
   }
 }
 :host([data-theme="dark"]), :root[data-theme="dark"] {
@@ -37,6 +52,11 @@
   --rc-chip: #2a323b;
   --rc-border: #38414b;
   --rc-mark: #5c5320;
+  --rc-on-accent: #0b1f3a;
+  --rc-ok: #6fcf8e;
+  --rc-warn: #f0b35a;
+  --rc-err: #ff8a80;
+  --rc-info: #8ab4f8;
 }
 
 .rc-root, .rc-root * { box-sizing: border-box; font-family: system-ui, "Segoe UI", sans-serif; }
@@ -74,5 +94,5 @@
 }
 .rc-more:hover { border-color: var(--rc-accent); }
 .rc-status { color: var(--rc-muted); padding: 8px 0; }
-.rc-error { color: #d93025; white-space: pre-wrap; padding: 8px 0; font-size: 13px; }
+.rc-error { color: var(--rc-err); white-space: pre-wrap; padding: 8px 0; font-size: 13px; }
 .rc-foot { margin-top: 10px; font-size: 11px; color: var(--rc-muted); text-align: right; }
